@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>Share Flex</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+    }
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      background-color: #06c755;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="shareFlex()">แชร์ Flex ให้เพื่อน</button>
+
+<script>
+  async function shareFlex() {
+    await liff.init({ liffId: "2008736017-PobDQ0hz" });
+
+    const flexMessage = {
+      "type": "flex",
+      "altText": "แนะนำคอนเทนต์",
+      "contents": {
+        "type": "carousel",
+        "contents": [
+          {
+            "type": "bubble",
+            "body": {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "image",
+                  "url": "https://img2.pic.in.th/pic/Flexlinec7c286c97af44800.png",
+                  "size": "full",
+                  "animated": true,
+                  "aspectMode": "cover",
+                  "aspectRatio": "1.8:2.8"
+                },
+                {
+                  "type": "button",
+                  "action": {
+                    "type": "uri",
+                    "uri": "https://liff.line.me/2008736017-PobDQ0hz",
+                    "label": "    "
+                  },
+                  "position": "absolute",
+                  "offsetTop": "85%",
+                  "offsetEnd": "18%",
+                  "offsetStart": "15%",
+                  "offsetBottom": "1%"
+                }
+              ],
+              "paddingAll": "none"
+            }
+          },
+          {
+            "type": "bubble",
+            "hero": {
+              "type": "image",
+              "url": "https://img2.pic.in.th/pic/ReZERO--Starting-Life-in-Another-World----2bec7cbf0cc6c506d.png",
+              "size": "full",
+              "aspectMode": "cover",
+              "aspectRatio": "2.5:3",
+              "animated": true,
+              "action": {
+                "type": "uri",
+                "uri": "https://youtube.com/shorts/q_AnbiJPUV0?si=OT0zyT0N54rPG2PB"
+              }
+            },
+            "body": {
+              "type": "box",
+              "layout": "vertical",
+              "backgroundColor": "#9370DB",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "Re:Zero Starting Life in Another World",
+                  "weight": "bold",
+                  "size": "md",
+                  "color": "#4A148C",
+                  "wrap": true
+                },
+                {
+                  "type": "text",
+                  "text": "แนะนำโดย : นตท.กานตวีร์ คงสุคนธ์",
+                  "size": "sm",
+                  "color": "#6A1B9A",
+                  "wrap": true
+                }
+              ]
+            }
+          },
+          {
+            "type": "bubble",
+            "hero": {
+              "type": "image",
+              "url": "https://img2.pic.in.th/pic/ReZERO--Starting-Life-in-Another-World----13d8f8c2a07bc1400.png",
+              "size": "full",
+              "aspectRatio": "2.5:3",
+              "aspectMode": "cover",
+              "animated": true,
+              "action": {
+                "type": "uri",
+                "uri": "https://youtube.com/shorts/Y6qmk7NPYYM?si=D_RfocIXcmelYUHs"
+              }
+            },
+            "body": {
+              "type": "box",
+              "layout": "vertical",
+              "backgroundColor": "#9370DB",
+              "contents": [
+                {
+                  "type": "text",
+                  "text": "The Lost World ผจญภัยในโลกที่สาบสูญ",
+                  "size": "md",
+                  "color": "#4A148C",
+                  "weight": "bold",
+                  "wrap": true
+                },
+                {
+                  "type": "text",
+                  "text": "แนะนำโดย : นตท.จิรภัทร ปลั่งพงษ์พันธ์",
+                  "color": "#6A1B9A",
+                  "wrap": true,
+                  "size": "sm"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    };
+
+    liff.shareTargetPicker([flexMessage]);
+  }
+</script>
+
+</body>
+</html>
